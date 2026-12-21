@@ -70,6 +70,14 @@ header>nav>a:first-child>span:last-child{font-size:30px!important}
 .yb-links>a,.yb-dd>button{font-weight:700!important}
 }
 </style>
+<style id="yb-lang">
+.yb-langsw{display:inline-flex;align-items:center;gap:4px;padding:3px;border:1px solid rgba(168,85,247,.45);border-radius:999px;background:rgba(255,255,255,.04)}
+.yb-langsw button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#D6CCF0;text-transform:uppercase}
+.yb-langsw button svg{border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25);flex:none}
+.yb-langsw button[aria-pressed="true"]{background:#7C3AED;color:#fff}
+.yb-langsw button:focus-visible{outline:2px solid #6EE7B7;outline-offset:2px}
+@media (max-width:899px){header>nav{position:relative}.yb-links .yb-langsw{position:absolute;top:22px;right:16px}.yb-langsw button{padding:5px 8px}}
+</style>
 </head><body>
 <div class="yb-page" data-route="servicios/setter-de-ventas">
 <div style="font-family: Inter, system-ui, sans-serif; color: #D6CCF0; background: #0A0624; width: 100%; overflow: hidden">
@@ -83,6 +91,7 @@ header>nav>a:first-child>span:last-child{font-size:30px!important}
 <a href="/blog/" style="text-decoration: none; color: #D6CCF0">Blog</a>
 <a href="/contacto/" style="text-decoration: none; color: #D6CCF0">Contacto</a>
 <a href="/voluntariado/" style="text-decoration: none; color: #D6CCF0">Voluntariado</a>
+<span class="yb-langsw" role="group" aria-label="Idioma / Language"><button type="button" data-setlang="es" aria-pressed="true" title="Español">ES</button><button type="button" data-setlang="en" aria-pressed="false" title="English">EN</button></span>
 </div>
 </nav>
 </header>
@@ -166,5 +175,24 @@ function esc(ev){if(ev.key==='Escape')close();}
 o.addEventListener('click',function(ev){if(ev.target===o||ev.target.closest('.yb-vclose'))close();});
 document.addEventListener('keydown',esc);document.body.appendChild(o);o.querySelector('.yb-vclose').focus();}
 document.addEventListener('click',function(e){var vv=e.target.closest('[data-video]');if(vv){e.preventDefault();openVideo(vv.getAttribute('data-video'));}});
+})();</script>
+<script id="yb-i18n" type="application/json">{"Setter de ventas por chat y redes": "Appointment setter for chat and social media", "Atiendo a tus prospectos por chat, califico interesados y agendo citas para que tu equipo cierre más ventas.": "I reply to your prospects by chat, qualify leads and book appointments so your team closes more sales.", "Yraidy": "Yraidy", "Blanco": "Blanco", "Inicio": "Home", "Servicios": "Services", "Redacción de contenido SEO": "SEO content writing", "Textos para aparecer en Google y en la IA": "Copy that shows up on Google and in AI answers", "Auditoría SEO": "SEO audit", "Análisis de tu web para mejorar su posicionamiento": "A review of your website to improve its rankings", "Creación de landing pages": "Landing page design", "Páginas que convierten visitas en clientes": "Pages that turn visitors into customers", "Redes sociales": "Social media", "Contenido e investigación para tus publicaciones": "Content and research for your posts", "Asistencia virtual": "Virtual assistance", "Apoyo administrativo, agendas, chat y CRM": "Admin support, calendars, chat and CRM", "Setter de ventas": "Appointment setter", "Contacto, calificación y agenda de clientes": "Reaching out, qualifying and booking clients", "Videos animados": "Animated videos", "Video infográfico y Kinetic Typography": "Infographic videos and kinetic typography", "Blog": "Blog", "Contacto": "Contact", "Voluntariado": "Volunteering", "Servicio": "Service", "Primer contacto con tus posibles clientes: se filtra a quienes de verdad están interesados y se agenda su llamada de venta, para que tú te enfoques en cerrar.": "First contact with your potential customers: the people who are truly interested are filtered and their sales call is booked, so you can focus on closing.", "Pedir información": "Request information", "Ilustración: un embudo de contactos, un chat y una llamada agendada": "Illustration: a lead funnel, a chat and a booked call", "Qué incluye": "What's included", "Prospección y primer contacto": "Prospecting and first contact", "Mensajes a posibles clientes por WhatsApp, redes sociales o correo.": "Messages to potential customers via WhatsApp, social media or email.", "Calificación de leads": "Lead qualification", "Preguntas clave para saber quién tiene interés real en tu servicio.": "Key questions to find out who has real interest in your service.", "Agendamiento de llamadas": "Call scheduling", "Citas de venta organizadas en tu calendario, contigo o con tu equipo de cierre.": "Sales appointments organized in your calendar, with you or with your closing team.", "Seguimiento de contactos": "Contact follow-up", "Recordatorios y mensajes para que ningún interesado se pierda en el camino.": "Reminders and messages so no interested lead gets lost along the way.", "Registro en CRM": "CRM logging", "Cada conversación anotada para que veas cómo avanzan tus ventas.": "Every conversation recorded so you can see how your sales are progressing.", "Ideal para:": "Ideal for:", "coaches, consultores, cursos online y negocios de servicios que reciben muchos mensajes y necesitan convertirlos en llamadas de venta.": "coaches, consultants, online courses and service businesses that receive lots of messages and need to turn them into sales calls.", "Habilidades que aplico": "Skills I bring", "Comunicación persuasiva": "Persuasive communication", "Mensajes que generan interés sin presionar.": "Messages that spark interest without pressure.", "Escucha activa": "Active listening", "Entender qué necesita cada persona antes de ofrecerle algo.": "Understanding what each person needs before offering them anything.", "Manejo de objeciones": "Objection handling", "Responder dudas como \"es muy caro\" o \"lo pienso\" con calma.": "Calmly answering concerns like \"it's too expensive\" or \"I'll think about it\".", "Organización de agenda": "Calendar organization", "Citas bien coordinadas, sin cruces ni olvidos.": "Well-coordinated appointments, with no overlaps or forgotten bookings.", "Uso de CRM": "Using a CRM", "Cada contacto registrado y con su seguimiento al día.": "Every contact recorded and their follow-up kept up to date.", "Constancia y empatía": "Consistency and empathy", "Seguimiento amable hasta tener una respuesta clara.": "Friendly follow-up until there's a clear answer.", "¿Hablamos?": "Shall we talk?", "Cuéntame qué necesitas y te respondo pronto.": "Tell me what you need and I'll get back to you soon.", "Escríbeme": "Write to me", "© 2026 Yraidy Blanco": "© 2026 Yraidy Blanco", "Cerrar video": "Close video"}</script>
+<script>(function(){
+var D=JSON.parse(document.getElementById('yb-i18n').textContent),A=['alt','title','aria-label','placeholder'],nodes=[],attrs=[],ready=false;
+function collect(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.nodeName;return(p==='SCRIPT'||p==='STYLE')?2:1}});var n;
+while(n=w.nextNode()){var t=n.nodeValue.trim();if(t&&D[t]!==undefined)nodes.push([n,n.nodeValue,n.nodeValue.replace(t,function(){return D[t]})]);}
+document.querySelectorAll('[alt],[title],[aria-label],[placeholder]').forEach(function(el){A.forEach(function(a){var v=el.getAttribute(a);if(v&&D[v.trim()]!==undefined)attrs.push([el,a,v,D[v.trim()]]);});});
+var ti=document.title;attrs.push([null,'title',ti,D[ti]!==undefined?D[ti]:ti]);ready=true;}
+function apply(l){if(!ready)collect();var en=l==='en';nodes.forEach(function(x){x[0].nodeValue=en?x[2]:x[1]});
+attrs.forEach(function(x){if(x[0])x[0].setAttribute(x[1],en?x[3]:x[2]);else document.title=en?x[3]:x[2];});
+document.documentElement.lang=en?'en':'es';var s=document.querySelector('input[name="_subject"]');if(s)s.value=en?'New message from your website (English)':'Nuevo mensaje desde tu sitio web';
+document.querySelectorAll('[data-setlang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-setlang')===l?'true':'false')});
+try{localStorage.setItem('yb-lang',l)}catch(e){}}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-setlang]');if(b){apply(b.getAttribute('data-setlang'));}
+var c=e.target.closest('.yb-vclose');});
+new MutationObserver(function(){if(document.documentElement.lang==='en'){var c=document.querySelector('.yb-vclose[aria-label="Cerrar video"]');if(c)c.setAttribute('aria-label','Close video');}}).observe(document.body,{childList:true});
+var saved=null;try{saved=localStorage.getItem('yb-lang')}catch(e){}
+if(!saved){var nl=(navigator.languages&&navigator.languages[0])||navigator.language||'es';saved=/^es/i.test(nl)?'es':(/^en/i.test(nl)?'en':'es');}
+if(saved==='en')apply('en');
 })();</script>
 </body></html>
