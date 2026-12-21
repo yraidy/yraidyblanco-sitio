@@ -59,7 +59,6 @@ a{color:#C084FC}a:hover{color:#6EE7B7}
 header>nav>a:first-child svg{width:44px;height:44px}
 header>nav>a:first-child>span[aria-hidden]{height:34px!important}
 header>nav>a:first-child>span:last-child{font-size:21px!important}
-.yb-links a[href="/contacto/"]::after{content:" →";font-weight:400}
 @media (min-width:900px){
 header>nav{max-width:1240px!important;padding:30px 32px!important}
 header>nav>a:first-child{gap:16px!important}
@@ -167,9 +166,9 @@ document.querySelectorAll('[alt],[title],[aria-label],[placeholder]').forEach(fu
 var ti=document.title;attrs.push([null,'title',ti,D[ti]!==undefined?D[ti]:ti]);ready=true;}
 function apply(l){if(!ready)collect();var en=l==='en';nodes.forEach(function(x){x[0].nodeValue=en?x[2]:x[1]});
 attrs.forEach(function(x){if(x[0])x[0].setAttribute(x[1],en?x[3]:x[2]);else document.title=en?x[3]:x[2];});
-document.documentElement.lang=en?'en':'es';var s=document.querySelector('input[name="_subject"]');if(s)s.value=en?'New message from your website (English)':'Nuevo mensaje desde tu sitio web';
+window.YB_LANG=l;document.documentElement.lang=en?'en':'es';document.querySelectorAll('[data-src-en]').forEach(function(im){if(!im.dataset.srcEs)im.dataset.srcEs=im.getAttribute('src');im.setAttribute('src',en?im.dataset.srcEn:im.dataset.srcEs)});document.querySelectorAll('[data-video-en]').forEach(function(a){if(!a.dataset.videoEs)a.dataset.videoEs=a.getAttribute('data-video');var v=en?a.dataset.videoEn:a.dataset.videoEs;a.setAttribute('data-video',v);if(a.hasAttribute('href'))a.setAttribute('href',v)});var s=document.querySelector('input[name="_subject"]');if(s)s.value=en?'New message from your website (English)':'Nuevo mensaje desde tu sitio web';
 document.querySelectorAll('[data-setlang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-setlang')===l?'true':'false')});
-try{localStorage.setItem('yb-lang',l)}catch(e){}}
+try{localStorage.setItem('yb-lang',l)}catch(e){}if(window.ybRerender)window.ybRerender();}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-setlang]');if(b){apply(b.getAttribute('data-setlang'));}
 var c=e.target.closest('.yb-vclose');});
 new MutationObserver(function(){if(document.documentElement.lang==='en'){var c=document.querySelector('.yb-vclose[aria-label="Cerrar video"]');if(c)c.setAttribute('aria-label','Close video');}}).observe(document.body,{childList:true});

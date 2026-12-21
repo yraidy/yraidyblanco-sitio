@@ -59,7 +59,6 @@ a{color:#C084FC}a:hover{color:#6EE7B7}
 header>nav>a:first-child svg{width:44px;height:44px}
 header>nav>a:first-child>span[aria-hidden]{height:34px!important}
 header>nav>a:first-child>span:last-child{font-size:21px!important}
-.yb-links a[href="/contacto/"]::after{content:" →";font-weight:400}
 @media (min-width:900px){
 header>nav{max-width:1240px!important;padding:30px 32px!important}
 header>nav>a:first-child{gap:16px!important}
@@ -95,13 +94,15 @@ header>nav>a:first-child>span:last-child{font-size:30px!important}
 </div>
 </nav>
 </header>
-<section id="voluntariado-intro" style="background: #F5F0FF; border-bottom: 1px solid #E6DDF5">
-<div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 64px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
-<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 14px">
+<section id="voluntariado-intro" style="position: relative; overflow: hidden; background: #F5F0FF url(/img/voluntariado-banner.jpg) center / cover no-repeat; border-bottom: 1px solid #E6DDF5">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(245,240,255,0.25) 0%, rgba(245,240,255,0.1) 100%)"></div>
+<div style="position: relative; max-width: 1120px; margin: 0 auto; padding: 72px 24px; min-height: 420px; display: flex; align-items: center; justify-content: center">
+<div style="max-width: 600px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px; padding: 30px 32px; border-radius: 22px; background: rgba(255,255,255,0.95); box-shadow: 0 18px 40px rgba(46,16,101,0.12)">
 <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0F7B55">Voluntariado</p>
-<h1 class="yb-rise" style="margin: 0; font-size: clamp(24px, 6vw, 46px); line-height: 1.1; font-weight: 700; font-family: 'Playfair Display', Georgia, serif; color: #2E1065">Colaboraciones voluntarias con personas y causas</h1>
+<h1 class="yb-rise" style="margin: 0; font-size: clamp(26px, 5vw, 40px); line-height: 1.12; font-weight: 700; font-family: 'Playfair Display', Georgia, serif; color: #2E1065">Colaboraciones voluntarias con personas y causas</h1>
+<div style="width: 64px; height: 3px; border-radius: 3px; background: #A855F7"></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4A4458">Experiencias puntuales en las que decidí apoyar a una organización, a un pequeño emprendimiento o a una persona. Los servicios profesionales están en el menú Servicios.</p>
 </div>
-<p style="flex: 1 1 340px; margin: 0; font-size: 18px; line-height: 1.6; color: #4A4458; border-left: 3px solid #A855F7; padding-left: 20px">Experiencias puntuales en las que decidí apoyar a una organización, a un pequeño emprendimiento o a una persona. Los servicios profesionales están en el menú Servicios.</p>
 </div>
 </section>
 
@@ -171,9 +172,9 @@ document.querySelectorAll('[alt],[title],[aria-label],[placeholder]').forEach(fu
 var ti=document.title;attrs.push([null,'title',ti,D[ti]!==undefined?D[ti]:ti]);ready=true;}
 function apply(l){if(!ready)collect();var en=l==='en';nodes.forEach(function(x){x[0].nodeValue=en?x[2]:x[1]});
 attrs.forEach(function(x){if(x[0])x[0].setAttribute(x[1],en?x[3]:x[2]);else document.title=en?x[3]:x[2];});
-document.documentElement.lang=en?'en':'es';var s=document.querySelector('input[name="_subject"]');if(s)s.value=en?'New message from your website (English)':'Nuevo mensaje desde tu sitio web';
+window.YB_LANG=l;document.documentElement.lang=en?'en':'es';document.querySelectorAll('[data-src-en]').forEach(function(im){if(!im.dataset.srcEs)im.dataset.srcEs=im.getAttribute('src');im.setAttribute('src',en?im.dataset.srcEn:im.dataset.srcEs)});document.querySelectorAll('[data-video-en]').forEach(function(a){if(!a.dataset.videoEs)a.dataset.videoEs=a.getAttribute('data-video');var v=en?a.dataset.videoEn:a.dataset.videoEs;a.setAttribute('data-video',v);if(a.hasAttribute('href'))a.setAttribute('href',v)});var s=document.querySelector('input[name="_subject"]');if(s)s.value=en?'New message from your website (English)':'Nuevo mensaje desde tu sitio web';
 document.querySelectorAll('[data-setlang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-setlang')===l?'true':'false')});
-try{localStorage.setItem('yb-lang',l)}catch(e){}}
+try{localStorage.setItem('yb-lang',l)}catch(e){}if(window.ybRerender)window.ybRerender();}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-setlang]');if(b){apply(b.getAttribute('data-setlang'));}
 var c=e.target.closest('.yb-vclose');});
 new MutationObserver(function(){if(document.documentElement.lang==='en'){var c=document.querySelector('.yb-vclose[aria-label="Cerrar video"]');if(c)c.setAttribute('aria-label','Close video');}}).observe(document.body,{childList:true});

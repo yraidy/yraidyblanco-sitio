@@ -76,6 +76,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 footer{margin-top:28px;font-size:13px;color:var(--ink3);text-align:center}
 .full{grid-column:1/-1}
 </style>
+<style id="yb-lang">
+.yb-langsw{display:inline-flex;align-items:center;gap:4px;padding:3px;border:1px solid rgba(168,85,247,.45);border-radius:999px;background:rgba(255,255,255,.04)}
+.yb-langsw button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#D6CCF0;text-transform:uppercase}
+.yb-langsw button svg{border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25);flex:none}
+.yb-langsw button[aria-pressed="true"]{background:#7C3AED;color:#fff}
+.yb-langsw button:focus-visible{outline:2px solid #6EE7B7;outline-offset:2px}
+@media (max-width:899px){header>nav{position:relative}.yb-links .yb-langsw{position:absolute;top:22px;right:16px}.yb-langsw button{padding:5px 8px}}
+.yb-langsw.pn{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.12)}.yb-langsw.pn button{color:#fff}.yb-langsw.pn button[aria-pressed="true"]{background:#fff;color:#B3122A}</style>
 </head>
 <body>
 <div class="wrap">
@@ -89,6 +97,7 @@ footer{margin-top:28px;font-size:13px;color:var(--ink3);text-align:center}
     <div class="filters">
       <label id="per-l">Mes</label>
       <div class="seg" role="group" aria-labelledby="per-l" id="months"></div>
+<span class="yb-langsw pn" role="group" aria-label="Idioma / Language"><button type="button" data-setlang="es" aria-pressed="true" title="Español">ES</button><button type="button" data-setlang="en" aria-pressed="false" title="English">EN</button></span>
     </div>
   </header>
 
@@ -175,10 +184,10 @@ MONTHS.forEach(M=>{
 // ---------- helpers ----------
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=(v,d=0)=>v.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt=(v,d=0)=>v.toLocaleString(window.YB_LANG==='en'?'en-US':'es',{minimumFractionDigits:d,maximumFractionDigits:d});
 const SVGNS='http://www.w3.org/2000/svg';
 const tip=$('#tip');
-function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.max(8,e.clientY-tip.offsetHeight-12);tip.style.left=x+'px';tip.style.top=y+'px'}
+function showTip(e,html){tip.innerHTML=window.YB_LANG==='en'?trHTML(html):html;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.max(8,e.clientY-tip.offsetHeight-12);tip.style.left=x+'px';tip.style.top=y+'px'}
 function hideTip(){tip.style.opacity=0}
 function bindTip(el,html){el.addEventListener('mousemove',e=>showTip(e,html));el.addEventListener('mouseleave',hideTip);el.addEventListener('focus',()=>{const r=el.getBoundingClientRect();showTip({clientX:r.left+r.width/2,clientY:r.top},html)});el.addEventListener('blur',hideTip);el.setAttribute('tabindex','0')}
 function svg(w,h){const s=document.createElementNS(SVGNS,'svg');s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.setAttribute('role','img');return s}
@@ -206,7 +215,8 @@ function stats(mk){
   return{V,n,late,pct:100*(n-late)/n,avgT,total,weeks,dows,causes,monDelay};
 }
 
-function render(){
+function render(){renderInner();trPanel();}
+function renderInner(){
   const i=MONTHS.findIndex(m=>m.k===cur), M=MONTHS[i], P=i>0?MONTHS[i-1]:null;
   const S=stats(cur), SP=P?stats(P.k):null;
   // KPIs
@@ -304,8 +314,82 @@ function render(){
    Q.push('¿La meta de 45 minutos es realista para todas las zonas, o debería variar según la distancia?');
    $('#qs').innerHTML=Q.map(q=>`<li>${esc(q)}</li>`).join('');}
 }
+
+// ---------- English version of the dynamic texts ----------
+const EN={'Septiembre':'September','Octubre':'October','Noviembre':'November','septiembre':'September','octubre':'October','noviembre':'November',
+'Lun':'Mon','Mar':'Tue','Mié':'Wed','Jue':'Thu','Vie':'Fri','Sáb':'Sat','Dom':'Sun',
+'lunes':'Monday','martes':'Tuesday','miércoles':'Wednesday','jueves':'Thursday','viernes':'Friday','sábado':'Saturday','domingo':'Sunday',
+'Recibir y confirmar':'Receive and confirm','Preparar y empacar':'Prepare and pack','Esperar repartidor':'Wait for driver','Ruta de entrega':'Delivery route',
+'recibir y confirmar':'receive and confirm','preparar y empacar':'prepare and pack','esperar repartidor':'wait for driver','ruta de entrega':'delivery route',
+'Pocos repartidores en hora pico':'Too few drivers at peak hours','Tráfico o lluvia':'Traffic or rain','Producto agotado, cambio con el cliente':'Product out of stock, swap with customer','Dirección incompleta o incorrecta':'Incomplete or wrong address','Pedido mal armado':'Order packed incorrectly','Cliente no estaba en casa':'Customer not at home',
+'pocos repartidores en hora pico':'too few drivers at peak hours','tráfico o lluvia':'traffic or rain','producto agotado, cambio con el cliente':'product out of stock, swap with customer','dirección incompleta o incorrecta':'incomplete or wrong address','pedido mal armado':'order packed incorrectly','cliente no estaba en casa':'customer not at home',
+'Pedidos entregados':'Orders delivered','Entregados a tiempo (meta 90 %)':'Delivered on time (target 90%)','Más de 45 min desde que se pidió':'More than 45 min after ordering','Tiempo de entrega promedio':'Average delivery time','Pedidos con retraso':'Late orders','Sin mes anterior para comparar':'No previous month to compare',
+'✓ En meta':'✓ On target','✕ Bajo la meta':'✕ Below target','Actividad':'Activity','Promedio (min)':'Average (min)','Meta (min)':'Target (min)','Semana':'Week','Pedidos':'Orders','% a tiempo':'% on time','Día':'Day','Causa':'Cause','Retrasos':'Delays','% del total':'% of total',
+'Meta 90 %':'Target 90%','Sin alertas':'No alerts','Todos los indicadores están dentro de la meta este mes.':'Every indicator is on target this month.',
+'Todos los pasos están dentro de su tiempo meta.':'Every step is within its target time.',
+'Promedio de pedidos por día. Septiembre es el primer mes, sin mes anterior para comparar.':'Average orders per day. September is the first month, with no previous month to compare.',
+'¿La meta de 45 minutos es realista para todas las zonas, o debería variar según la distancia?':'Is the 45-minute target realistic for every area, or should it vary by distance?',
+'¿Por qué los fines de semana hay más retrasos? ¿Conviene reforzar el equipo o limitar la zona de entrega esos días?':'Why are there more delays on weekends? Should we add staff or limit the delivery area on those days?',
+'Por encima de la meta':'Above target','Dentro de la meta':'Within target','min':'min'};
+const wE=t=>EN[t]!==undefined?EN[t]:t;
+const RULES=[
+[/^Atención: (.+)$/,m=>'Warning: '+trS(m[1])],[/^Crítico: (.+)$/,m=>'Critical: '+trS(m[1])],
+[/^(.+) es el paso que más se pasa de la meta: ([\d.,]+) min de más en promedio\.$/,m=>wE(m[1])+' is the step furthest over target: '+m[2]+' min over on average.'],
+[/^(\d+) de (\d+) semanas quedaron por debajo de la meta \(marcadas con ✕\)\.$/,m=>m[1]+' of '+m[2]+' weeks fell below target (marked with ✕).'],
+[/^Todas las semanas cumplieron la meta del (\d+) %\.$/,m=>'Every week met the '+m[1]+'% target.'],
+[/^Promedio de pedidos por día\. El mayor aumento fue el (\S+): ([+\-−]?[\d.,]+) % contra (\S+)\.$/,m=>'Average orders per day. The biggest increase was on '+wE(m[1])+': '+m[2]+'% vs. '+wE(m[3])+'.'],
+[/^Clasificadas en 6 causas definidas\. Las dos primeras explican el ([\d.,]+) % de los ([\d.,]+) retrasos\.$/,m=>'Grouped into 6 defined causes. The top two explain '+m[1]+'% of the '+m[2]+' delays.'],
+[/^contra (\S+)$/,m=>'vs. '+wE(m[1])],
+[/^([\d.,]+) \(([\d.,]+) %\)$/,m=>m[1]+' ('+m[2]+'%)'],
+[/^✕ ([\d.,]+) %$/,m=>'✕ '+m[1]+'%'],[/^([\d.,]+) %$/,m=>m[1]+'%'],
+[/^Sem (\d+)$/,m=>'Wk '+m[1]],[/^Semana (\d+)$/,m=>'Week '+m[1]],
+[/^Semana (\d+) muy por debajo de la meta$/,m=>'Week '+m[1]+' well below target'],
+[/^Solo ([\d.,]+) % a tiempo\.$/,m=>'Only '+m[1]+'% on time.'],
+[/^Cumplimiento bajo la meta$/,()=>'On-time rate below target'],
+[/^La carga de trabajo subió$/,()=>'Workload went up'],
+[/^Los fines de semana concentran retrasos$/,()=>'Weekends concentrate delays'],
+[/^(.+): ([\d.,]+) min sobre la meta$/,m=>wE(m[1])+': '+m[2]+' min over target'],
+[/^Promedio de ([\d.,]+) min contra (\d+) min de meta\.$/,m=>'Average of '+m[1]+' min vs. a '+m[2]+'-min target.'],
+[/^([\d.,]+) % más pedidos que en (\S+)\.$/,m=>m[1]+'% more orders than in '+wE(m[2])+'.'],
+[/^([\d.,]+) % de los pedidos del sábado y domingo llegaron tarde\.$/,m=>m[1]+'% of Saturday and Sunday orders arrived late.'],
+[/^([\d.,]+) % de pedidos entregados a tiempo; la meta es (\d+) %\.$/,m=>m[1]+'% of orders delivered on time; the target is '+m[2]+'%.'],
+[/^¿Qué está alargando "(.+)"\? ¿Pasa más en ciertas horas o en ciertas zonas\?$/,m=>'What is making "'+wE(m[1])+'" take longer? Does it happen more at certain hours or in certain areas?'],
+[/^La causa más común es "(.+)"\. ¿Qué cambio pequeño podría reducirla, como sumar repartidores en las horas pico\?$/,m=>'The most common cause is "'+wE(m[1])+'". What small change could reduce it, such as adding drivers at peak hours?'],
+[/^Si la carga sigue subiendo como de (\S+) a (\S+), ¿alcanzan los repartidores y el personal actual para cumplir la meta\?$/,m=>'If the workload keeps rising as it did from '+wE(m[1])+' to '+wE(m[2])+', will the current drivers and staff be enough to meet the target?'],
+[/^Promedio: ([\d.,]+) min$/,m=>'Average: '+m[1]+' min'],[/^Meta: (\d+) min$/,m=>'Target: '+m[1]+' min'],
+[/^([\d.,]+) % a tiempo$/,m=>m[1]+'% on time'],[/^(\d+) pedidos$/,m=>m[1]+' orders'],
+[/^(\S+): ([\d.,]+) pedidos\/día$/,m=>wE(m[1])+': '+m[2]+' orders/day'],[/^Cambio: (.+) %$/,m=>'Change: '+m[1]+'%'],
+[/^(\d+) retrasos$/,m=>m[1]+' delays'],[/^([\d.,]+) % del total$/,m=>m[1]+'% of total'],
+[/^(▲|▼) ([\d.,]+) pts$/,m=>m[1]+' '+m[2]+' pts'],
+[/^(\S+): ([\d.,]+)$/,m=>wE(m[1])+': '+m[2]],
+];
+function trS(t){if(EN[t]!==undefined)return EN[t];for(const [re,f] of RULES){const m=t.match(re);if(m)return f(m)}return t}
+function trHTML(h){return h.split(/(<[^>]+>)/).map(p=>p.startsWith('<')?p:(p.trim()?p.replace(p.trim(),trS(p.trim())):p)).join('')}
+function trPanel(){if(window.YB_LANG!=='en')return;const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;const list=[];while(n=tw.nextNode()){const p=n.parentNode.nodeName;if(p!=='SCRIPT'&&p!=='STYLE')list.push(n)}
+list.forEach(n=>{const t=n.nodeValue.trim();if(!t)return;const r=trS(t);if(r!==t)n.nodeValue=n.nodeValue.replace(t,r)});
+document.querySelectorAll('#months button').forEach(b=>{b.textContent=wE(b.textContent)});}
+window.ybRerender=function(){render()};
 render();
 })();
 </script>
+<script id="yb-i18n" type="application/json">{"Panel de operaciones · Canasta Roja": "Operations dashboard · Canasta Roja", "Análisis de operaciones: tiempos por actividad, cumplimiento de servicio, cargas de trabajo, causas de retrasos y alertas, de una tienda con entregas a domicilio.": "Operations analysis for a home delivery store: time per activity, service on-time rate, workload, causes of delays and alerts.", "Canasta Roja": "Canasta Roja", "A DOMICILIO": "HOME DELIVERY", "Análisis de operaciones": "Operations analysis", "Panel de tiempos y cumplimiento": "Delivery time and on-time dashboard", "Cuánto tarda cada paso del pedido, si se cumple la meta de entrega, cómo cambia la carga de trabajo y qué causa los retrasos.": "How long each step of an order takes, whether the delivery target is met, how the workload changes and what causes delays.", "Mes": "Month", "Indicadores del mes": "Monthly indicators", "Mapa de tiempos por actividad": "Time map by activity", "Promedio del mes": "Monthly average", "Tiempo meta": "Target time", "Ver tabla": "View table", "Entregas a tiempo por semana": "On-time deliveries by week", "% de pedidos entregados a tiempo": "% of orders delivered on time", "Meta 90 %": "Target 90%", "Carga de trabajo: este mes contra el anterior": "Workload: this month vs. last month", "Causas de los retrasos": "Causes of delays", "Alertas del mes": "Monthly alerts", "Se activan solas cuando un indicador se sale de la meta.": "They trigger automatically when an indicator falls off target.", "Preguntas para el equipo": "Questions for the team", "Lo que conviene revisar con los responsables, según los datos del mes.": "What's worth reviewing with the people in charge, based on this month's data.", "← Volver al portafolio de Yraidy Blanco": "← Back to Yraidy Blanco's portfolio"}</script>
+<script>(function(){
+var D=JSON.parse(document.getElementById('yb-i18n').textContent),A=['alt','title','aria-label','placeholder'],nodes=[],attrs=[],ready=false;
+function collect(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.nodeName;return(p==='SCRIPT'||p==='STYLE')?2:1}});var n;
+while(n=w.nextNode()){var t=n.nodeValue.trim();if(t&&D[t]!==undefined)nodes.push([n,n.nodeValue,n.nodeValue.replace(t,function(){return D[t]})]);}
+document.querySelectorAll('[alt],[title],[aria-label],[placeholder]').forEach(function(el){A.forEach(function(a){var v=el.getAttribute(a);if(v&&D[v.trim()]!==undefined)attrs.push([el,a,v,D[v.trim()]]);});});
+var ti=document.title;attrs.push([null,'title',ti,D[ti]!==undefined?D[ti]:ti]);ready=true;}
+function apply(l){if(!ready)collect();var en=l==='en';nodes.forEach(function(x){x[0].nodeValue=en?x[2]:x[1]});
+attrs.forEach(function(x){if(x[0])x[0].setAttribute(x[1],en?x[3]:x[2]);else document.title=en?x[3]:x[2];});
+window.YB_LANG=l;document.documentElement.lang=en?'en':'es';document.querySelectorAll('[data-src-en]').forEach(function(im){if(!im.dataset.srcEs)im.dataset.srcEs=im.getAttribute('src');im.setAttribute('src',en?im.dataset.srcEn:im.dataset.srcEs)});document.querySelectorAll('[data-video-en]').forEach(function(a){if(!a.dataset.videoEs)a.dataset.videoEs=a.getAttribute('data-video');var v=en?a.dataset.videoEn:a.dataset.videoEs;a.setAttribute('data-video',v);if(a.hasAttribute('href'))a.setAttribute('href',v)});var s=document.querySelector('input[name="_subject"]');if(s)s.value=en?'New message from your website (English)':'Nuevo mensaje desde tu sitio web';
+document.querySelectorAll('[data-setlang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-setlang')===l?'true':'false')});
+try{localStorage.setItem('yb-lang',l)}catch(e){}if(window.ybRerender)window.ybRerender();}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-setlang]');if(b){apply(b.getAttribute('data-setlang'));}
+var c=e.target.closest('.yb-vclose');});
+new MutationObserver(function(){if(document.documentElement.lang==='en'){var c=document.querySelector('.yb-vclose[aria-label="Cerrar video"]');if(c)c.setAttribute('aria-label','Close video');}}).observe(document.body,{childList:true});
+var saved=null;try{saved=localStorage.getItem('yb-lang')}catch(e){}
+if(!saved){var nl=(navigator.languages&&navigator.languages[0])||navigator.language||'es';saved=/^es/i.test(nl)?'es':(/^en/i.test(nl)?'en':'es');}
+if(saved==='en')apply('en');
+})();</script>
 </body>
 </html>
