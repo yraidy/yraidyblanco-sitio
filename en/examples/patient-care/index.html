@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patient care for medical practices · Yraidy BB</title>
+<meta name="description" content="Step by step patient care for several practices: account profiles, Facebook Business, ad campaigns, appointments, images and support for the doctor.">
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2A55;--blue:#1E63D6;--sky:#4F9BF5;--soft:#EAF2FD;--line:#D6E4F7;--ink:#1F2D44;--mut:#5B6B84;--bg:#F6F9FE}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+.top{background:#0A1E3D;color:#F9FAFB;text-align:center;font-size:13px;padding:8px 16px}.top a{color:#9CC6FF;font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.hero{background:linear-gradient(150deg,#0B2A55 0%,#123F86 55%,#1E63D6 100%);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-160px;top:-200px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(79,155,245,.35),rgba(79,155,245,0) 70%);pointer-events:none}
+.hero .eb{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9CC6FF}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,4.6vw,50px);line-height:1.1;margin:10px 0 14px}
+.hero p{max-width:600px;font-size:18px;color:#D5E6FF;margin:0}
+.hero-g{display:flex;flex-wrap:wrap;gap:36px;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.hsteps{flex:0 1 420px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hsteps a{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 16px}
+.hsteps a:hover{background:rgba(255,255,255,.16)}
+.hsteps b{display:block;font-size:24px;color:#9CC6FF;line-height:1;margin-bottom:6px}.hsteps span{font-size:14px;line-height:1.3}
+.route{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.route ol{list-style:none;margin:0;padding:12px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.route a{display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;color:var(--mut);font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line)}
+.route a span{width:22px;height:22px;border-radius:999px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-size:12px}
+.route a:hover{border-color:var(--blue);color:var(--navy)}
+.part{padding:64px 0;scroll-margin-top:60px}.part.alt{background:var(--bg)}
+.part-h{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.part-h .eb,.num{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.part-h h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,4vw,40px);line-height:1.12;margin:0;color:var(--navy)}
+.part-h p{margin:0;max-width:720px;color:var(--mut);font-size:17px}
+.num{display:inline-flex;align-items:center;gap:10px}.num b{width:34px;height:34px;border-radius:999px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:15px;letter-spacing:0}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:880px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.hsteps{flex:1 1 100%}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(11,42,85,.06)}
+.card.soft{background:var(--soft);border-color:transparent;box-shadow:none}
+.card h3{margin:0 0 8px;font-size:18px;color:var(--navy)}.card p{margin:0;color:var(--mut);font-size:15px}
+.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.chk li{position:relative;padding-left:22px;font-size:15px;color:var(--ink)}
+.chk li:before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;background:var(--sky)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{font-size:13px;font-weight:600;background:var(--soft);color:var(--blue);padding:5px 11px;border-radius:999px}
+.key{border-left:5px solid var(--blue);background:var(--soft);padding:16px 20px;border-radius:0 14px 14px 0;margin-top:20px;font-size:15px}
+.key b{color:var(--navy)}
+.note{font-size:12.5px;color:#7B8AA3;margin:14px 0 0}
+.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.flow .f{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-size:14px;color:var(--mut)}
+.flow .f b{display:block;color:var(--navy);font-size:15px;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-weight:600}td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--bg)}
+.tbl{overflow-x:auto}
+.phone{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#F4F7FC;box-shadow:0 14px 34px rgba(11,42,85,.1)}
+.phone .ph{background:var(--navy);color:#fff;padding:12px 16px;font-size:13px;font-weight:600;display:flex;justify-content:space-between}
+.phone .pb{padding:16px;display:flex;flex-direction:column;gap:10px}
+.bb{max-width:82%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45}
+.bb.in{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.bb.out{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.sys{align-self:center;font-size:12px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;text-align:center}
+.cal{display:grid;grid-template-columns:56px repeat(5,minmax(110px,1fr));font-size:12.5px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;min-width:640px}
+.cal div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;min-height:46px}
+.cal .h{background:var(--navy);color:#fff;font-weight:600;text-align:center;min-height:auto}
+.cal .t{color:var(--mut);background:var(--bg);text-align:right}
+.ev{border-radius:8px;padding:4px 7px;color:#fff;font-weight:600;line-height:1.3}
+.e1{background:#1E63D6}.e2{background:#14A06A}.e3{background:#7C5CD6}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mut);margin-bottom:12px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media (max-width:760px){.posts{grid-template-columns:minmax(0,1fr)}}
+.post{aspect-ratio:1/1;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.post .tt{font-size:22px;font-weight:800;line-height:1.15;margin-bottom:8px}.post .ln{font-size:14px;line-height:1.55}.post small{font-size:12px;opacity:.9}
+.pill{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:600}
+.p1{background:linear-gradient(150deg,#0B2A55,#1E63D6)}.p2{background:#fff;color:var(--navy);border:1px solid var(--line)}.p2 .pill{background:var(--soft);color:var(--blue)}.p2 .ln{color:var(--ink)}.p2 small{color:var(--mut)}
+.p3{background:linear-gradient(150deg,#1E63D6,#4F9BF5)}
+.end{background:linear-gradient(150deg,#0B2A55,#1E63D6);color:#fff;text-align:center;padding:60px 24px}
+.end h2{font-family:'Playfair Display',Georgia,serif;font-size:32px;margin:0 0 22px}
+.end .g3{max-width:960px;margin:0 auto 26px;text-align:left}
+.end .rc{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:18px}.end .rc b{display:block;margin-bottom:6px}.end .rc span{font-size:14px;color:#D5E6FF}
+.end p{color:#D5E6FF;margin:0 0 20px}
+.end a{display:inline-block;background:#fff;color:var(--navy);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px}
+</style>
+<style id="yb-lang">
+.yb-langsw{display:inline-flex;align-items:center;gap:4px;padding:3px;border:1px solid rgba(168,85,247,.45);border-radius:999px;background:rgba(255,255,255,.04)}
+.yb-langsw button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#D6CCF0;text-transform:uppercase}
+.yb-langsw button svg{border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25);flex:none}
+.yb-langsw button[aria-pressed="true"]{background:#7C3AED;color:#fff}
+.yb-langsw button:focus-visible{outline:2px solid #6EE7B7;outline-offset:2px}
+@media (max-width:899px){header>nav{position:relative}.yb-links .yb-langsw{position:absolute;top:22px;right:16px}.yb-langsw button{padding:5px 8px}}
+.yb-langsw.bl{margin-left:12px;vertical-align:middle;padding:2px;border-color:rgba(255,255,255,.3)}.yb-langsw.bl button{padding:2px 9px;font-size:11.5px;color:#E5E7EB}.yb-langsw.bl button[aria-pressed="true"]{background:#1E63D6;color:#fff}.route{top:0}</style>
+
+<link rel="alternate" hreflang="es" href="https://www.yraidyblanco.com/ejemplos/atencion-pacientes/">
+<link rel="alternate" hreflang="en" href="https://www.yraidyblanco.com/en/examples/patient-care/">
+<link rel="alternate" hreflang="x-default" href="https://www.yraidyblanco.com/ejemplos/atencion-pacientes/">
+<script>window.YB_LANG='en'</script>
+</head><body>
+<div class="top">Case study by Yraidy BB · <a href="/en/services/virtual-assistance/">Back to the service</a>
+<span class="yb-langsw bl" role="group" aria-label="Idioma / Language"><button type="button" data-setlang="es" aria-pressed="true" title="Español">ES</button><button type="button" data-setlang="en" aria-pressed="false" title="English">EN</button></span></div>
+
+<header class="hero"><div class="wrap hero-g"><div style="flex:1 1 460px">
+<span class="eb">Virtual assistance · Case study</span>
+<h1>Patient care for several medical and dental practices</h1>
+<p>A step by step look at how patient care was organized: from getting to know each doctor to booking the appointment and keeping them informed.</p>
+</div>
+<nav class="hsteps" aria-label="Steps">
+<a href="#cuentas"><b>1</b><span>Get to know each account</span></a>
+<a href="#facebook"><b>2</b><span>Access to Facebook Business</span></a>
+<a href="#campanas"><b>3</b><span>Reply to patients from the ad campaigns</span></a>
+<a href="#agenda"><b>4</b><span>Book and confirm appointments</span></a>
+<a href="#imagenes"><b>5</b><span>Create images to inform</span></a>
+<a href="#doctor"><b>6</b><span>Support the doctor</span></a>
+</nav></div></header>
+
+<nav class="route" aria-label="Route"><div class="wrap"><ol>
+<li><a href="#resumen"><span>·</span>Overview</a></li>
+<li><a href="#cuentas"><span>1</span>Accounts</a></li>
+<li><a href="#facebook"><span>2</span>Facebook Business</a></li>
+<li><a href="#campanas"><span>3</span>Campaigns</a></li>
+<li><a href="#agenda"><span>4</span>Schedule</a></li>
+<li><a href="#imagenes"><span>5</span>Images</a></li>
+<li><a href="#doctor"><span>6</span>Doctor</a></li>
+</ol></div></nav>
+
+<section class="part" id="resumen"><div class="wrap">
+<div class="part-h"><span class="eb">Overview</span><h2>One assistant, several practices and one way of working</h2><p>Each practice had its own treatments, hours and patients. To serve all of them without mistakes, the same process was followed in every account.</p></div>
+<div class="g2">
+<div class="card"><h3>What was done</h3><ul class="chk">
+<li>Reply to patients who wrote in through the ad campaigns.</li>
+<li>Book, confirm and reschedule appointments.</li>
+<li>Create simple images to explain important topics.</li>
+<li>Handle each doctor’s requests about their patients and schedule.</li>
+</ul></div>
+<div class="card"><h3>Tools</h3><div class="tags"><span class="tag">Meta Business Suite</span><span class="tag">Messenger</span><span class="tag">Instagram</span><span class="tag">WhatsApp</span><span class="tag">Google Calendar</span><span class="tag">Account profiles</span><span class="tag">Image design</span></div>
+<h3 style="margin-top:18px">Who it is for</h3><p>Dental practices and other medical specialties that get patients through social media ads.</p></div>
+</div>
+<div class="flow" style="margin-top:24px">
+<div class="f"><b>Ad</b>The patient sees the campaign</div>
+<div class="f"><b>Message</b>Writes in with a question</div>
+<div class="f"><b>Reply</b>Gets an answer based on the doctor’s profile</div>
+<div class="f"><b>Appointment</b>It is booked and confirmed</div>
+<div class="f"><b>Doctor</b>Gets an up-to-date schedule</div>
+</div>
+<div class="key"><b>The core idea:</b> the patient gets a fast, accurate reply, and the doctor only has to focus on the visit itself.</div>
+</div></section>
+
+<section class="part alt" id="cuentas"><div class="wrap">
+<div class="part-h"><span class="num"><b>1</b>Step 1</span><h2>Get to know each account before replying</h2><p>Before answering the first message, a list of all the accounts and a profile for each practice was put together. That way every reply carried the right information for that doctor, and not for another one.</p></div>
+<div class="tbl"><table>
+<tr><th>Account</th><th>Specialty</th><th>Visit type</th><th>Hours</th></tr>
+<tr><td>Practice A</td><td>General dentistry</td><td>In person</td><td>Mon to Fri · 8:00 to 17:00</td></tr>
+<tr><td>Practice B</td><td>Orthodontics</td><td>In person · first visit is an assessment</td><td>Mon, Wed and Fri · 9:00 to 18:00</td></tr>
+<tr><td>Practice C</td><td>Cosmetic dentistry</td><td>In person and online</td><td>Tue to Sat · 10:00 to 19:00</td></tr>
+<tr><td>Practice D</td><td>General medicine</td><td>Online</td><td>Mon to Fri · 14:00 to 20:00</td></tr>
+</table></div>
+<div class="g2" style="margin-top:22px">
+<div class="card soft"><h3>What each profile included</h3><ul class="chk">
+<li>Treatments offered and not offered.</li>
+<li>Hours, days off and length of each visit.</li>
+<li>Visit type: in person or online.</li>
+<li>Rules for rescheduling or canceling.</li>
+<li>Doctor-approved answers to frequent questions.</li>
+</ul></div>
+<div class="card"><h3>Why it matters</h3><p>When several accounts are handled at once, the most common mistake is giving hours or a treatment that belong to another practice. The profile prevents that confusion and keeps every reply consistent, no matter the day.</p></div>
+</div>
+<p class="note">Recreation of the working method. Practice names were replaced with letters to protect the clients.</p>
+</div></section>
+
+<section class="part" id="facebook"><div class="wrap">
+<div class="part-h"><span class="num"><b>2</b>Step 2</span><h2>Organized access to Facebook Business</h2><p>Each doctor granted access to their business account through Meta Business Suite, with an assistant role. That made it possible to read and answer their page messages without ever needing their password.</p></div>
+<div class="g3">
+<div class="card"><h3>Unified inbox</h3><p>Messenger, Instagram and WhatsApp in one place, so no message went unanswered.</p></div>
+<div class="card"><h3>Labels</h3><p>Each conversation was tagged as new, booked, to confirm or pass to the doctor.</p></div>
+<div class="card"><h3>One account at a time</h3><p>Before writing, the active page was always checked, to avoid replying from the wrong account.</p></div>
+</div>
+<div class="card soft" style="margin-top:20px"><h3>Daily inbox routine</h3>
+<div class="flow" style="margin-top:10px">
+<div class="f"><b>Open</b>Check new messages in each account</div>
+<div class="f"><b>Tag</b>Sort by what the patient is asking for</div>
+<div class="f"><b>Reply</b>Using the practice profile</div>
+<div class="f"><b>Close</b>Empty inbox at the end of the shift</div>
+</div></div>
+<div class="key"><b>Security:</b> access was given through roles inside the platform, and the doctor could remove it at any time. Passwords never had to be shared.</div>
+</div></section>
+
+<section class="part alt" id="campanas"><div class="wrap">
+<div class="part-h"><span class="num"><b>3</b>Step 3</span><h2>Reply to patients who come from the ad campaigns</h2><p>Each practice’s ads led patients to send a message. The goal was to reply quickly, answer the question and guide the conversation to an appointment.</p></div>
+<div class="g2">
+<div class="phone"><div class="ph"><span>Practice B · Orthodontics</span><span>Messenger</span></div><div class="pb">
+<div class="sys">Came from the ad <b>Braces and aligners</b></div>
+<div class="bb in">Hi, I saw the ad for braces. How much does it cost and how long does the treatment take?</div>
+<div class="bb out">Hi! Thanks for writing in. The cost and timing depend on each case, so the first step is an assessment visit with the doctor. She will check you and explain your options.</div>
+<div class="bb in">Ok, which days are available?</div>
+<div class="bb out">She sees patients Monday, Wednesday and Friday from 9:00 to 18:00. Does this Wednesday at 10:00 or 16:00 work for you?</div>
+<div class="bb in">Wednesday at 4 works for me.</div>
+<div class="bb out">Done, you are booked for Wednesday at 16:00. I will message you the day before to confirm. 😊</div>
+</div></div>
+<div><div class="card"><h3>How replies were written</h3><ul class="chk">
+<li>Greet the patient and thank them for writing.</li>
+<li>Answer the question using the profile information.</li>
+<li>If the price depended on the case, explain that and offer the assessment.</li>
+<li>Offer two specific time slots to make the choice easier.</li>
+<li>Close with the appointment and a confirmation notice.</li>
+</ul></div>
+<div class="key"><b>Key point:</b> never leave the patient with an open question like <b>when are you free?</b> Offering specific options closes the appointment in fewer messages.</div></div>
+</div>
+<p class="note">Recreated conversation. It contains no real patient data.</p>
+</div></section>
+
+<section class="part" id="agenda"><div class="wrap">
+<div class="part-h"><span class="num"><b>4</b>Step 4</span><h2>Book, confirm and reschedule</h2><p>Each doctor had their own calendar in Google Calendar, with a different color. That way the free slots in each practice could be seen at a glance.</p></div>
+<div class="legend"><span><i style="background:#1E63D6"></i>Practice A</span><span><i style="background:#14A06A"></i>Practice B</span><span><i style="background:#7C5CD6"></i>Practice C</span></div>
+<div class="tbl"><div class="cal">
+<div class="h"></div><div class="h">Mon</div><div class="h">Tue</div><div class="h">Wed</div><div class="h">Thu</div><div class="h">Fri</div>
+<div class="t">9:00</div><div><div class="ev e1">Cleaning · A. R.</div></div><div></div><div><div class="ev e2">Braces check-up · L. M.</div></div><div><div class="ev e1">Filling · J. P.</div></div><div></div>
+<div class="t">10:00</div><div><div class="ev e2">Assessment · C. S.</div></div><div><div class="ev e3">Whitening · D. V.</div></div><div><div class="ev e2">Assessment · M. T.</div></div><div></div><div><div class="ev e1">Emergency · R. G.</div></div>
+<div class="t">11:00</div><div></div><div><div class="ev e1">Extraction · P. L.</div></div><div></div><div><div class="ev e3">Veneers · N. F.</div></div><div><div class="ev e2">Check-up · S. B.</div></div>
+<div class="t">14:00</div><div><div class="ev e1">Cleaning · E. C.</div></div><div></div><div><div class="ev e3">Assessment · V. R.</div></div><div><div class="ev e1">Filling · F. A.</div></div><div></div>
+<div class="t">16:00</div><div></div><div><div class="ev e3">Check-up · G. H.</div></div><div><div class="ev e2">Assessment · new patient</div></div><div></div><div><div class="ev e2">Adjustment · K. O.</div></div>
+</div></div>
+<div class="g3" style="margin-top:20px">
+<div class="card"><h3>Book</h3><p>Each appointment was logged with the name, the treatment and the channel the patient came from.</p></div>
+<div class="card"><h3>Confirm</h3><p>The day before, each patient got a message to confirm attendance.</p></div>
+<div class="card"><h3>Reschedule</h3><p>If someone could not come, another slot was offered and the original one was freed up.</p></div>
+</div>
+<p class="note">Recreated weekly schedule. Patients appear by initials only.</p>
+</div></section>
+
+<section class="part alt" id="imagenes"><div class="wrap">
+<div class="part-h"><span class="num"><b>5</b>Step 5</span><h2>Simple images to share information clearly</h2><p>Some topics are easier to explain with an image than with a long message. That is why simple pieces were created to share in chat or in the practice’s stories.</p></div>
+<div class="posts">
+<div class="post p1"><div><span class="pill">Notice</span></div><div><div class="tt">Holiday hours</div><div class="ln">December 24 and 31: 8:00 to 12:00<br>December 25 and January 1: closed</div></div><small>Book your visit by message</small></div>
+<div class="post p2"><div><span class="pill">Aftercare</span></div><div><div class="tt">After your cleaning</div><div class="ln">• Wait 30 minutes before eating<br>• Avoid coffee and wine that day<br>• Brush gently</div></div><small>Questions? Send a message</small></div>
+<div class="post p3"><div><span class="pill">Step by step</span></div><div><div class="tt">How to book your visit</div><div class="ln">1. Send a message<br>2. Pick a day and time<br>3. Get a confirmation the day before</div></div><small>Same-day reply</small></div>
+</div>
+<div class="g2" style="margin-top:20px">
+<div class="card soft"><h3>When they were used</h3><ul class="chk"><li>Schedule changes and holidays.</li><li>Care before or after a treatment.</li><li>Steps to book or get to the practice.</li></ul></div>
+<div class="card"><h3>How they were made</h3><p>In each practice’s colors, with little text, large type and one idea per image, so it was clear even on a phone screen.</p></div>
+</div>
+<p class="note">Recreated communication pieces.</p>
+</div></section>
+
+<section class="part" id="doctor"><div class="wrap">
+<div class="part-h"><span class="num"><b>6</b>Step 6</span><h2>Supporting the doctor, who is also a client</h2><p>The doctor needed to stay on top of their schedule and request changes without losing time. Every request was handled and confirmed in writing.</p></div>
+<div class="g2">
+<div class="phone"><div class="ph"><span>Doctor at Practice A</span><span>WhatsApp</span></div><div class="pb">
+<div class="bb in">Hi, I have something on Thursday. Can you move the afternoon patients?</div>
+<div class="bb out">Of course, doctor. You have 2 patients on Thursday afternoon. I will offer them Friday and let you know.</div>
+<div class="sys">40 minutes later</div>
+<div class="bb out">Done: J. P. moved to Friday at 9:00 and F. A. to Friday at 14:00. Both confirmed. Thursday afternoon is now free.</div>
+<div class="bb in">Perfect, thanks. Can you send me the phone number of the filling patient?</div>
+<div class="bb out">Sending it to you by private message right now.</div>
+</div></div>
+<div><div class="card"><h3>The doctor’s most common requests</h3><ul class="chk">
+<li>Move or cancel appointments because of a schedule change.</li>
+<li>Get a patient’s contact details.</li>
+<li>Know how many new patients came from the campaign.</li>
+<li>Notify patients about a change at the practice.</li>
+</ul></div>
+<div class="key"><b>End-of-day summary:</b> appointments booked, appointments confirmed, changes made and pending conversations. That way the doctor knew how the week was going without opening the messages.</div></div>
+</div>
+<p class="note">Recreated conversation. It contains no real data.</p>
+</div></section>
+
+<section class="end"><h2>Well cared-for patients and doctors with an organized schedule</h2>
+<div class="g3">
+<div class="rc"><b>Accurate replies</b><span>Each patient gets the information for their practice, with no mix-ups.</span></div>
+<div class="rc"><b>Fewer missed appointments</b><span>The day-before confirmation frees up slots in time.</span></div>
+<div class="rc"><b>An informed doctor</b><span>Requests get handled and a summary arrives at the end of the day.</span></div>
+</div>
+<p>Is your practice getting more messages than you can answer? This same process can be applied to your schedule.</p>
+<a href="/en/contact/">Request virtual assistance</a></section>
+<script>(function(){
+var alt={};document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function(l){try{alt[l.getAttribute('hreflang')]=new URL(l.getAttribute('href')).pathname}catch(x){}});
+var cur=document.documentElement.lang==='en'?'en':'es';window.YB_LANG=cur;
+document.querySelectorAll('[data-setlang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-setlang')===cur?'true':'false')});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-setlang]');if(!b)return;var l=b.getAttribute('data-setlang');try{localStorage.setItem('yb-lang',l)}catch(x){}if(l!==cur&&alt[l])location.href=alt[l]+location.hash;});
+var bot=/bot|crawl|spider|slurp|bing|yandex|baidu|duckduck|lighthouse|facebookexternalhit/i.test(navigator.userAgent||'');
+if(!bot&&cur==='es'&&alt.en){var s=null;try{s=localStorage.getItem('yb-lang')}catch(x){}if(!s){var nl=(navigator.languages&&navigator.languages[0])||navigator.language||'es';if(/^en/i.test(nl))s='en';}if(s==='en')location.replace(alt.en+location.hash);}
+if(cur==='en'){if(window.ybRerender)window.ybRerender();new MutationObserver(function(){var c=document.querySelector('.yb-vclose[aria-label="Cerrar video"]');if(c)c.setAttribute('aria-label','Close video');}).observe(document.body,{childList:true,subtree:true});}
+})();</script>
+</body></html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atención de pacientes para consultorios · Yraidy BB</title>
+<meta name="description" content="Paso a paso de la atención de pacientes para varios consultorios: fichas por cuenta, Facebook Business, campañas, citas, imágenes y apoyo al doctor.">
+<meta name="robots" content="noindex, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2A55;--blue:#1E63D6;--sky:#4F9BF5;--soft:#EAF2FD;--line:#D6E4F7;--ink:#1F2D44;--mut:#5B6B84;--bg:#F6F9FE}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+.top{background:#0A1E3D;color:#F9FAFB;text-align:center;font-size:13px;padding:8px 16px}.top a{color:#9CC6FF;font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.hero{background:linear-gradient(150deg,#0B2A55 0%,#123F86 55%,#1E63D6 100%);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-160px;top:-200px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(79,155,245,.35),rgba(79,155,245,0) 70%);pointer-events:none}
+.hero .eb{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9CC6FF}
+.hero h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(32px,4.6vw,50px);line-height:1.1;margin:10px 0 14px}
+.hero p{max-width:600px;font-size:18px;color:#D5E6FF;margin:0}
+.hero-g{display:flex;flex-wrap:wrap;gap:36px;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.hsteps{flex:0 1 420px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hsteps a{display:block;text-decoration:none;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 16px}
+.hsteps a:hover{background:rgba(255,255,255,.16)}
+.hsteps b{display:block;font-size:24px;color:#9CC6FF;line-height:1;margin-bottom:6px}.hsteps span{font-size:14px;line-height:1.3}
+.route{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.route ol{list-style:none;margin:0;padding:12px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.route a{display:flex;align-items:center;gap:8px;white-space:nowrap;text-decoration:none;color:var(--mut);font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line)}
+.route a span{width:22px;height:22px;border-radius:999px;background:var(--soft);color:var(--blue);display:grid;place-items:center;font-size:12px}
+.route a:hover{border-color:var(--blue);color:var(--navy)}
+.part{padding:64px 0;scroll-margin-top:60px}.part.alt{background:var(--bg)}
+.part-h{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.part-h .eb,.num{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.part-h h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,4vw,40px);line-height:1.12;margin:0;color:var(--navy)}
+.part-h p{margin:0;max-width:720px;color:var(--mut);font-size:17px}
+.num{display:inline-flex;align-items:center;gap:10px}.num b{width:34px;height:34px;border-radius:999px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:15px;letter-spacing:0}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:880px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.hsteps{flex:1 1 100%}}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(11,42,85,.06)}
+.card.soft{background:var(--soft);border-color:transparent;box-shadow:none}
+.card h3{margin:0 0 8px;font-size:18px;color:var(--navy)}.card p{margin:0;color:var(--mut);font-size:15px}
+.chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.chk li{position:relative;padding-left:22px;font-size:15px;color:var(--ink)}
+.chk li:before{content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;background:var(--sky)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{font-size:13px;font-weight:600;background:var(--soft);color:var(--blue);padding:5px 11px;border-radius:999px}
+.key{border-left:5px solid var(--blue);background:var(--soft);padding:16px 20px;border-radius:0 14px 14px 0;margin-top:20px;font-size:15px}
+.key b{color:var(--navy)}
+.note{font-size:12.5px;color:#7B8AA3;margin:14px 0 0}
+.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.flow .f{flex:1 1 150px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-size:14px;color:var(--mut)}
+.flow .f b{display:block;color:var(--navy);font-size:15px;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th{background:var(--navy);color:#fff;text-align:left;padding:11px 14px;font-weight:600}td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--bg)}
+.tbl{overflow-x:auto}
+.phone{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#F4F7FC;box-shadow:0 14px 34px rgba(11,42,85,.1)}
+.phone .ph{background:var(--navy);color:#fff;padding:12px 16px;font-size:13px;font-weight:600;display:flex;justify-content:space-between}
+.phone .pb{padding:16px;display:flex;flex-direction:column;gap:10px}
+.bb{max-width:82%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45}
+.bb.in{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.bb.out{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.sys{align-self:center;font-size:12px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;text-align:center}
+.cal{display:grid;grid-template-columns:56px repeat(5,minmax(110px,1fr));font-size:12.5px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;min-width:640px}
+.cal div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;min-height:46px}
+.cal .h{background:var(--navy);color:#fff;font-weight:600;text-align:center;min-height:auto}
+.cal .t{color:var(--mut);background:var(--bg);text-align:right}
+.ev{border-radius:8px;padding:4px 7px;color:#fff;font-weight:600;line-height:1.3}
+.e1{background:#1E63D6}.e2{background:#14A06A}.e3{background:#7C5CD6}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mut);margin-bottom:12px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media (max-width:760px){.posts{grid-template-columns:minmax(0,1fr)}}
+.post{aspect-ratio:1/1;border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.post .tt{font-size:22px;font-weight:800;line-height:1.15;margin-bottom:8px}.post .ln{font-size:14px;line-height:1.55}.post small{font-size:12px;opacity:.9}
+.pill{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 11px;font-size:12px;font-weight:600}
+.p1{background:linear-gradient(150deg,#0B2A55,#1E63D6)}.p2{background:#fff;color:var(--navy);border:1px solid var(--line)}.p2 .pill{background:var(--soft);color:var(--blue)}.p2 .ln{color:var(--ink)}.p2 small{color:var(--mut)}
+.p3{background:linear-gradient(150deg,#1E63D6,#4F9BF5)}
+.end{background:linear-gradient(150deg,#0B2A55,#1E63D6);color:#fff;text-align:center;padding:60px 24px}
+.end h2{font-family:'Playfair Display',Georgia,serif;font-size:32px;margin:0 0 22px}
+.end .g3{max-width:960px;margin:0 auto 26px;text-align:left}
+.end .rc{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:18px}.end .rc b{display:block;margin-bottom:6px}.end .rc span{font-size:14px;color:#D5E6FF}
+.end p{color:#D5E6FF;margin:0 0 20px}
+.end a{display:inline-block;background:#fff;color:var(--navy);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px}
+</style>
+<style id="yb-lang">
+.yb-langsw{display:inline-flex;align-items:center;gap:4px;padding:3px;border:1px solid rgba(168,85,247,.45);border-radius:999px;background:rgba(255,255,255,.04)}
+.yb-langsw button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#D6CCF0;text-transform:uppercase}
+.yb-langsw button svg{border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25);flex:none}
+.yb-langsw button[aria-pressed="true"]{background:#7C3AED;color:#fff}
+.yb-langsw button:focus-visible{outline:2px solid #6EE7B7;outline-offset:2px}
+@media (max-width:899px){header>nav{position:relative}.yb-links .yb-langsw{position:absolute;top:22px;right:16px}.yb-langsw button{padding:5px 8px}}
+.yb-langsw.bl{margin-left:12px;vertical-align:middle;padding:2px;border-color:rgba(255,255,255,.3)}.yb-langsw.bl button{padding:2px 9px;font-size:11.5px;color:#E5E7EB}.yb-langsw.bl button[aria-pressed="true"]{background:#1E63D6;color:#fff}.route{top:0}</style>
+
+<link rel="alternate" hreflang="es" href="https://www.yraidyblanco.com/ejemplos/atencion-pacientes/">
+<link rel="alternate" hreflang="en" href="https://www.yraidyblanco.com/en/examples/patient-care/">
+<link rel="alternate" hreflang="x-default" href="https://www.yraidyblanco.com/ejemplos/atencion-pacientes/">
+</head><body>
+<div class="top">Caso de estudio de Yraidy BB · <a href="/servicios/asistencia-virtual/">Volver al servicio</a>
+<span class="yb-langsw bl" role="group" aria-label="Idioma / Language"><button type="button" data-setlang="es" aria-pressed="true" title="Español">ES</button><button type="button" data-setlang="en" aria-pressed="false" title="English">EN</button></span></div>
+
+<header class="hero"><div class="wrap hero-g"><div style="flex:1 1 460px">
+<span class="eb">Asistencia virtual · Caso de estudio</span>
+<h1>Atención de pacientes para varios consultorios médicos y dentales</h1>
+<p>El paso a paso de cómo se organizaba la atención: desde conocer a cada doctor hasta agendar la cita y mantenerlo informado.</p>
+</div>
+<nav class="hsteps" aria-label="Pasos">
+<a href="#cuentas"><b>1</b><span>Conocer cada cuenta</span></a>
+<a href="#facebook"><b>2</b><span>Acceso a Facebook Business</span></a>
+<a href="#campanas"><b>3</b><span>Responder a los pacientes de las campañas</span></a>
+<a href="#agenda"><b>4</b><span>Agendar y confirmar citas</span></a>
+<a href="#imagenes"><b>5</b><span>Crear imágenes para informar</span></a>
+<a href="#doctor"><b>6</b><span>Atender al doctor</span></a>
+</nav></div></header>
+
+<nav class="route" aria-label="Recorrido"><div class="wrap"><ol>
+<li><a href="#resumen"><span>·</span>Resumen</a></li>
+<li><a href="#cuentas"><span>1</span>Cuentas</a></li>
+<li><a href="#facebook"><span>2</span>Facebook Business</a></li>
+<li><a href="#campanas"><span>3</span>Campañas</a></li>
+<li><a href="#agenda"><span>4</span>Agenda</a></li>
+<li><a href="#imagenes"><span>5</span>Imágenes</a></li>
+<li><a href="#doctor"><span>6</span>Doctor</a></li>
+</ol></div></nav>
+
+<section class="part" id="resumen"><div class="wrap">
+<div class="part-h"><span class="eb">Resumen</span><h2>Una asistente, varios consultorios y una sola forma de trabajar</h2><p>Cada consultorio tenía sus propios tratamientos, horarios y pacientes. Para atender a todos sin errores, se siguió el mismo proceso en cada cuenta.</p></div>
+<div class="g2">
+<div class="card"><h3>Qué se hacía</h3><ul class="chk">
+<li>Responder a los pacientes que escribían por las campañas publicitarias.</li>
+<li>Agendar, confirmar y reprogramar las citas.</li>
+<li>Crear imágenes sencillas para explicar temas importantes.</li>
+<li>Atender los pedidos de cada doctor sobre sus pacientes y su agenda.</li>
+</ul></div>
+<div class="card"><h3>Herramientas</h3><div class="tags"><span class="tag">Meta Business Suite</span><span class="tag">Messenger</span><span class="tag">Instagram</span><span class="tag">WhatsApp</span><span class="tag">Google Calendar</span><span class="tag">Fichas por cuenta</span><span class="tag">Diseño de imágenes</span></div>
+<h3 style="margin-top:18px">Para quién</h3><p>Consultorios de odontología y de otras especialidades médicas que reciben pacientes por anuncios en redes sociales.</p></div>
+</div>
+<div class="flow" style="margin-top:24px">
+<div class="f"><b>Anuncio</b>El paciente ve la campaña</div>
+<div class="f"><b>Mensaje</b>Escribe con su duda</div>
+<div class="f"><b>Respuesta</b>Se le informa con la ficha del doctor</div>
+<div class="f"><b>Cita</b>Se agenda y se confirma</div>
+<div class="f"><b>Doctor</b>Recibe la agenda al día</div>
+</div>
+<div class="key"><b>La idea central:</b> el paciente recibe una respuesta rápida y correcta, y el doctor solo se ocupa de atenderlo en la consulta.</div>
+</div></section>
+
+<section class="part alt" id="cuentas"><div class="wrap">
+<div class="part-h"><span class="num"><b>1</b>Paso 1</span><h2>Conocer cada cuenta antes de atender</h2><p>Antes de responder el primer mensaje se armaba una lista con todas las cuentas y una ficha por consultorio. Así cualquier respuesta salía con la información correcta de ese doctor, y no de otro.</p></div>
+<div class="tbl"><table>
+<tr><th>Cuenta</th><th>Especialidad</th><th>Tipo de consulta</th><th>Horario</th></tr>
+<tr><td>Consultorio A</td><td>Odontología general</td><td>Presencial</td><td>Lun a vie · 8:00 a 17:00</td></tr>
+<tr><td>Consultorio B</td><td>Ortodoncia</td><td>Presencial · primera cita de valoración</td><td>Lun, mié y vie · 9:00 a 18:00</td></tr>
+<tr><td>Consultorio C</td><td>Estética dental</td><td>Presencial y virtual</td><td>Mar a sáb · 10:00 a 19:00</td></tr>
+<tr><td>Consultorio D</td><td>Medicina general</td><td>Virtual</td><td>Lun a vie · 14:00 a 20:00</td></tr>
+</table></div>
+<div class="g2" style="margin-top:22px">
+<div class="card soft"><h3>Qué tenía cada ficha</h3><ul class="chk">
+<li>Tratamientos que ofrece y cuáles no.</li>
+<li>Horarios, días libres y duración de cada cita.</li>
+<li>Tipo de consulta: presencial o virtual.</li>
+<li>Reglas para reprogramar o cancelar.</li>
+<li>Respuestas aprobadas por el doctor para las preguntas frecuentes.</li>
+</ul></div>
+<div class="card"><h3>Por qué importa</h3><p>Cuando se atienden varias cuentas a la vez, el error más común es dar un horario o un tratamiento que corresponde a otro consultorio. La ficha evita esa confusión y hace que todas las respuestas sean iguales, sin importar el día.</p></div>
+</div>
+<p class="note">Recreación del método de trabajo. Los nombres de los consultorios se reemplazaron por letras para proteger a los clientes.</p>
+</div></section>
+
+<section class="part" id="facebook"><div class="wrap">
+<div class="part-h"><span class="num"><b>2</b>Paso 2</span><h2>Acceso ordenado a Facebook Business</h2><p>Cada doctor daba acceso a su cuenta de empresa desde Meta Business Suite, con un rol de asistente. Así se podían leer y responder los mensajes de su página sin necesidad de conocer su contraseña.</p></div>
+<div class="g3">
+<div class="card"><h3>Bandeja unificada</h3><p>Messenger, Instagram y WhatsApp en un solo lugar, para que ningún mensaje quedara sin respuesta.</p></div>
+<div class="card"><h3>Etiquetas</h3><p>Cada conversación se marcaba como nuevo, agendado, por confirmar o pasar al doctor.</p></div>
+<div class="card"><h3>Una cuenta a la vez</h3><p>Antes de escribir se revisaba en qué página se estaba trabajando, para no responder desde la cuenta equivocada.</p></div>
+</div>
+<div class="card soft" style="margin-top:20px"><h3>Rutina diaria en la bandeja</h3>
+<div class="flow" style="margin-top:10px">
+<div class="f"><b>Abrir</b>Revisar mensajes nuevos de cada cuenta</div>
+<div class="f"><b>Etiquetar</b>Clasificar según lo que pide el paciente</div>
+<div class="f"><b>Responder</b>Con la ficha del consultorio</div>
+<div class="f"><b>Cerrar</b>Bandeja en cero al final del turno</div>
+</div></div>
+<div class="key"><b>Seguridad:</b> el acceso se daba por roles dentro de la plataforma y el doctor podía quitarlo cuando quisiera. Nunca hacía falta compartir contraseñas.</div>
+</div></section>
+
+<section class="part alt" id="campanas"><div class="wrap">
+<div class="part-h"><span class="num"><b>3</b>Paso 3</span><h2>Responder a los pacientes que llegan por las campañas</h2><p>Los anuncios de cada consultorio llevaban a los pacientes a escribir por mensaje. La meta era responder rápido, resolver la duda y llevar la conversación hasta la cita.</p></div>
+<div class="g2">
+<div class="phone"><div class="ph"><span>Consultorio B · Ortodoncia</span><span>Messenger</span></div><div class="pb">
+<div class="sys">Llegó desde el anuncio <b>Brackets y alineadores</b></div>
+<div class="bb in">Hola, vi el anuncio de los brackets. ¿Cuánto cuesta y cuánto dura el tratamiento?</div>
+<div class="bb out">¡Hola! Gracias por escribir. El costo y el tiempo dependen de cada caso, por eso el primer paso es una cita de valoración con la doctora. Ahí te revisa y te explica las opciones.</div>
+<div class="bb in">Ok, ¿qué días tienen?</div>
+<div class="bb out">Atiende lunes, miércoles y viernes de 9:00 a 18:00. ¿Te queda bien este miércoles a las 10:00 o a las 16:00?</div>
+<div class="bb in">El miércoles a las 4 me sirve.</div>
+<div class="bb out">Listo, quedas agendada el miércoles a las 16:00. Te escribo un día antes para confirmar. 😊</div>
+</div></div>
+<div><div class="card"><h3>Cómo se respondía</h3><ul class="chk">
+<li>Saludar y agradecer el mensaje.</li>
+<li>Responder la duda con la información de la ficha.</li>
+<li>Si el precio dependía del caso, explicarlo y ofrecer la valoración.</li>
+<li>Dar dos horarios concretos para facilitar la decisión.</li>
+<li>Cerrar con la cita y el aviso de confirmación.</li>
+</ul></div>
+<div class="key"><b>Clave:</b> no dejar al paciente con una pregunta abierta como <b>¿cuándo puedes?</b> Ofrecer opciones concretas hace que la cita se cierre en menos mensajes.</div></div>
+</div>
+<p class="note">Recreación de una conversación. No contiene datos reales de pacientes.</p>
+</div></section>
+
+<section class="part" id="agenda"><div class="wrap">
+<div class="part-h"><span class="num"><b>4</b>Paso 4</span><h2>Agendar, confirmar y reprogramar</h2><p>Cada doctor tenía su propio calendario en Google Calendar, con un color distinto. Así se veía de un vistazo qué horarios estaban libres en cada consultorio.</p></div>
+<div class="legend"><span><i style="background:#1E63D6"></i>Consultorio A</span><span><i style="background:#14A06A"></i>Consultorio B</span><span><i style="background:#7C5CD6"></i>Consultorio C</span></div>
+<div class="tbl"><div class="cal">
+<div class="h"></div><div class="h">Lun</div><div class="h">Mar</div><div class="h">Mié</div><div class="h">Jue</div><div class="h">Vie</div>
+<div class="t">9:00</div><div><div class="ev e1">Limpieza · A. R.</div></div><div></div><div><div class="ev e2">Control de brackets · L. M.</div></div><div><div class="ev e1">Resina · J. P.</div></div><div></div>
+<div class="t">10:00</div><div><div class="ev e2">Valoración · C. S.</div></div><div><div class="ev e3">Blanqueamiento · D. V.</div></div><div><div class="ev e2">Valoración · M. T.</div></div><div></div><div><div class="ev e1">Urgencia · R. G.</div></div>
+<div class="t">11:00</div><div></div><div><div class="ev e1">Extracción · P. L.</div></div><div></div><div><div class="ev e3">Carillas · N. F.</div></div><div><div class="ev e2">Control · S. B.</div></div>
+<div class="t">14:00</div><div><div class="ev e1">Limpieza · E. C.</div></div><div></div><div><div class="ev e3">Valoración · V. R.</div></div><div><div class="ev e1">Resina · F. A.</div></div><div></div>
+<div class="t">16:00</div><div></div><div><div class="ev e3">Control · G. H.</div></div><div><div class="ev e2">Valoración · nueva paciente</div></div><div></div><div><div class="ev e2">Ajuste · K. O.</div></div>
+</div></div>
+<div class="g3" style="margin-top:20px">
+<div class="card"><h3>Agendar</h3><p>Se registraba la cita con el nombre, el tratamiento y el canal por donde llegó el paciente.</p></div>
+<div class="card"><h3>Confirmar</h3><p>Un día antes se escribía a cada paciente para confirmar su asistencia.</p></div>
+<div class="card"><h3>Reprogramar</h3><p>Si alguien no podía asistir, se le ofrecía otro horario y se liberaba el espacio.</p></div>
+</div>
+<p class="note">Recreación de una semana de agenda. Los pacientes aparecen solo con iniciales.</p>
+</div></section>
+
+<section class="part alt" id="imagenes"><div class="wrap">
+<div class="part-h"><span class="num"><b>5</b>Paso 5</span><h2>Imágenes sencillas para informar con claridad</h2><p>Algunos temas se explican mejor con una imagen que con un mensaje largo. Por eso se creaban piezas simples para compartir en el chat o en las historias del consultorio.</p></div>
+<div class="posts">
+<div class="post p1"><div><span class="pill">Aviso</span></div><div><div class="tt">Horario de fin de año</div><div class="ln">24 y 31 de diciembre: 8:00 a 12:00<br>25 de diciembre y 1 de enero: cerrado</div></div><small>Agenda tu cita por mensaje</small></div>
+<div class="post p2"><div><span class="pill">Cuidados</span></div><div><div class="tt">Después de tu limpieza</div><div class="ln">• Espera 30 minutos para comer<br>• Evita café y vino ese día<br>• Cepíllate con suavidad</div></div><small>¿Dudas? Escribe por mensaje</small></div>
+<div class="post p3"><div><span class="pill">Paso a paso</span></div><div><div class="tt">¿Cómo agendar tu cita?</div><div class="ln">1. Escribe por mensaje<br>2. Elige día y hora<br>3. Recibe la confirmación un día antes</div></div><small>Respuesta el mismo día</small></div>
+</div>
+<div class="g2" style="margin-top:20px">
+<div class="card soft"><h3>Cuándo se usaban</h3><ul class="chk"><li>Cambios de horario y días festivos.</li><li>Cuidados antes o después de un tratamiento.</li><li>Pasos para agendar o llegar al consultorio.</li></ul></div>
+<div class="card"><h3>Cómo se hacían</h3><p>Con los colores de cada consultorio, poco texto, letra grande y una sola idea por imagen, para que se entendiera incluso en la pantalla del celular.</p></div>
+</div>
+<p class="note">Recreación de piezas de comunicación.</p>
+</div></section>
+
+<section class="part" id="doctor"><div class="wrap">
+<div class="part-h"><span class="num"><b>6</b>Paso 6</span><h2>Atender al doctor, que también es cliente</h2><p>El doctor necesitaba estar al tanto de su agenda y poder pedir cambios sin perder tiempo. Cada pedido se resolvía y se le confirmaba por escrito.</p></div>
+<div class="g2">
+<div class="phone"><div class="ph"><span>Doctora del Consultorio A</span><span>WhatsApp</span></div><div class="pb">
+<div class="bb in">Hola, el jueves tengo un compromiso. ¿Puedes mover a los pacientes de la tarde?</div>
+<div class="bb out">Claro, doctora. Tiene 2 pacientes el jueves en la tarde. Les escribo para ofrecerles el viernes y le confirmo.</div>
+<div class="sys">40 minutos después</div>
+<div class="bb out">Listo: J. P. pasó al viernes 9:00 y F. A. al viernes 14:00. Los dos confirmaron. El jueves en la tarde quedó libre.</div>
+<div class="bb in">Perfecto, gracias. ¿Me pasas el teléfono de la paciente de la resina?</div>
+<div class="bb out">Se lo envío por mensaje privado ahora mismo.</div>
+</div></div>
+<div><div class="card"><h3>Pedidos más comunes del doctor</h3><ul class="chk">
+<li>Mover o cancelar citas por un cambio en su agenda.</li>
+<li>Recibir datos de contacto de un paciente.</li>
+<li>Saber cuántos pacientes nuevos llegaron por la campaña.</li>
+<li>Avisar a los pacientes de algún cambio en el consultorio.</li>
+</ul></div>
+<div class="key"><b>Resumen al cierre del día:</b> citas agendadas, citas confirmadas, cambios hechos y conversaciones pendientes. Así el doctor sabía cómo iba su semana sin entrar a revisar los mensajes.</div></div>
+</div>
+<p class="note">Recreación de una conversación. No contiene datos reales.</p>
+</div></section>
+
+<section class="end"><h2>Pacientes bien atendidos y doctores con la agenda en orden</h2>
+<div class="g3">
+<div class="rc"><b>Respuestas correctas</b><span>Cada paciente recibe la información de su consultorio, sin confusiones.</span></div>
+<div class="rc"><b>Menos citas perdidas</b><span>La confirmación del día anterior libera espacios a tiempo.</span></div>
+<div class="rc"><b>Doctor informado</b><span>Sus pedidos se resuelven y recibe un resumen al final del día.</span></div>
+</div>
+<p>¿Tu consultorio recibe mensajes que no alcanzas a responder? Este mismo proceso se puede aplicar a tu agenda.</p>
+<a href="/contacto/">Pedir asistencia virtual</a></section>
+<script id="yb-i18n" type="application/json">{"Atención de pacientes para consultorios · Yraidy BB": "Patient care for medical practices · Yraidy BB", "Paso a paso de la atención de pacientes para varios consultorios: fichas por cuenta, Facebook Business, campañas, citas, imágenes y apoyo al doctor.": "Step by step patient care for several practices: account profiles, Facebook Business, ad campaigns, appointments, images and support for the doctor.", "Caso de estudio de Yraidy BB ·": "Case study by Yraidy BB ·", "Volver al servicio": "Back to the service", "Asistencia virtual · Caso de estudio": "Virtual assistance · Case study", "Atención de pacientes para varios consultorios médicos y dentales": "Patient care for several medical and dental practices", "El paso a paso de cómo se organizaba la atención: desde conocer a cada doctor hasta agendar la cita y mantenerlo informado.": "A step by step look at how patient care was organized: from getting to know each doctor to booking the appointment and keeping them informed.", "Pasos": "Steps", "Conocer cada cuenta": "Get to know each account", "Acceso a Facebook Business": "Access to Facebook Business", "Responder a los pacientes de las campañas": "Reply to patients from the ad campaigns", "Agendar y confirmar citas": "Book and confirm appointments", "Crear imágenes para informar": "Create images to inform", "Atender al doctor": "Support the doctor", "Recorrido": "Route", "Resumen": "Overview", "Cuentas": "Accounts", "Facebook Business": "Facebook Business", "Campañas": "Campaigns", "Agenda": "Schedule", "Imágenes": "Images", "Doctor": "Doctor", "Una asistente, varios consultorios y una sola forma de trabajar": "One assistant, several practices and one way of working", "Cada consultorio tenía sus propios tratamientos, horarios y pacientes. Para atender a todos sin errores, se siguió el mismo proceso en cada cuenta.": "Each practice had its own treatments, hours and patients. To serve all of them without mistakes, the same process was followed in every account.", "Qué se hacía": "What was done", "Responder a los pacientes que escribían por las campañas publicitarias.": "Reply to patients who wrote in through the ad campaigns.", "Agendar, confirmar y reprogramar las citas.": "Book, confirm and reschedule appointments.", "Crear imágenes sencillas para explicar temas importantes.": "Create simple images to explain important topics.", "Atender los pedidos de cada doctor sobre sus pacientes y su agenda.": "Handle each doctor’s requests about their patients and schedule.", "Herramientas": "Tools", "Fichas por cuenta": "Account profiles", "Diseño de imágenes": "Image design", "Para quién": "Who it is for", "Consultorios de odontología y de otras especialidades médicas que reciben pacientes por anuncios en redes sociales.": "Dental practices and other medical specialties that get patients through social media ads.", "Anuncio": "Ad", "El paciente ve la campaña": "The patient sees the campaign", "Mensaje": "Message", "Escribe con su duda": "Writes in with a question", "Respuesta": "Reply", "Se le informa con la ficha del doctor": "Gets an answer based on the doctor’s profile", "Cita": "Appointment", "Se agenda y se confirma": "It is booked and confirmed", "Recibe la agenda al día": "Gets an up-to-date schedule", "La idea central:": "The core idea:", "el paciente recibe una respuesta rápida y correcta, y el doctor solo se ocupa de atenderlo en la consulta.": "the patient gets a fast, accurate reply, and the doctor only has to focus on the visit itself.", "Paso 1": "Step 1", "Conocer cada cuenta antes de atender": "Get to know each account before replying", "Antes de responder el primer mensaje se armaba una lista con todas las cuentas y una ficha por consultorio. Así cualquier respuesta salía con la información correcta de ese doctor, y no de otro.": "Before answering the first message, a list of all the accounts and a profile for each practice was put together. That way every reply carried the right information for that doctor, and not for another one.", "Cuenta": "Account", "Especialidad": "Specialty", "Tipo de consulta": "Visit type", "Horario": "Hours", "Consultorio A": "Practice A", "Odontología general": "General dentistry", "Presencial": "In person", "Lun a vie · 8:00 a 17:00": "Mon to Fri · 8:00 to 17:00", "Consultorio B": "Practice B", "Ortodoncia": "Orthodontics", "Presencial · primera cita de valoración": "In person · first visit is an assessment", "Lun, mié y vie · 9:00 a 18:00": "Mon, Wed and Fri · 9:00 to 18:00", "Consultorio C": "Practice C", "Estética dental": "Cosmetic dentistry", "Presencial y virtual": "In person and online", "Mar a sáb · 10:00 a 19:00": "Tue to Sat · 10:00 to 19:00", "Consultorio D": "Practice D", "Medicina general": "General medicine", "Virtual": "Online", "Lun a vie · 14:00 a 20:00": "Mon to Fri · 14:00 to 20:00", "Qué tenía cada ficha": "What each profile included", "Tratamientos que ofrece y cuáles no.": "Treatments offered and not offered.", "Horarios, días libres y duración de cada cita.": "Hours, days off and length of each visit.", "Tipo de consulta: presencial o virtual.": "Visit type: in person or online.", "Reglas para reprogramar o cancelar.": "Rules for rescheduling or canceling.", "Respuestas aprobadas por el doctor para las preguntas frecuentes.": "Doctor-approved answers to frequent questions.", "Por qué importa": "Why it matters", "Cuando se atienden varias cuentas a la vez, el error más común es dar un horario o un tratamiento que corresponde a otro consultorio. La ficha evita esa confusión y hace que todas las respuestas sean iguales, sin importar el día.": "When several accounts are handled at once, the most common mistake is giving hours or a treatment that belong to another practice. The profile prevents that confusion and keeps every reply consistent, no matter the day.", "Recreación del método de trabajo. Los nombres de los consultorios se reemplazaron por letras para proteger a los clientes.": "Recreation of the working method. Practice names were replaced with letters to protect the clients.", "Paso 2": "Step 2", "Acceso ordenado a Facebook Business": "Organized access to Facebook Business", "Cada doctor daba acceso a su cuenta de empresa desde Meta Business Suite, con un rol de asistente. Así se podían leer y responder los mensajes de su página sin necesidad de conocer su contraseña.": "Each doctor granted access to their business account through Meta Business Suite, with an assistant role. That made it possible to read and answer their page messages without ever needing their password.", "Bandeja unificada": "Unified inbox", "Messenger, Instagram y WhatsApp en un solo lugar, para que ningún mensaje quedara sin respuesta.": "Messenger, Instagram and WhatsApp in one place, so no message went unanswered.", "Etiquetas": "Labels", "Cada conversación se marcaba como nuevo, agendado, por confirmar o pasar al doctor.": "Each conversation was tagged as new, booked, to confirm or pass to the doctor.", "Una cuenta a la vez": "One account at a time", "Antes de escribir se revisaba en qué página se estaba trabajando, para no responder desde la cuenta equivocada.": "Before writing, the active page was always checked, to avoid replying from the wrong account.", "Rutina diaria en la bandeja": "Daily inbox routine", "Abrir": "Open", "Revisar mensajes nuevos de cada cuenta": "Check new messages in each account", "Etiquetar": "Tag", "Clasificar según lo que pide el paciente": "Sort by what the patient is asking for", "Responder": "Reply", "Con la ficha del consultorio": "Using the practice profile", "Cerrar": "Close", "Bandeja en cero al final del turno": "Empty inbox at the end of the shift", "Seguridad:": "Security:", "el acceso se daba por roles dentro de la plataforma y el doctor podía quitarlo cuando quisiera. Nunca hacía falta compartir contraseñas.": "access was given through roles inside the platform, and the doctor could remove it at any time. Passwords never had to be shared.", "Paso 3": "Step 3", "Responder a los pacientes que llegan por las campañas": "Reply to patients who come from the ad campaigns", "Los anuncios de cada consultorio llevaban a los pacientes a escribir por mensaje. La meta era responder rápido, resolver la duda y llevar la conversación hasta la cita.": "Each practice’s ads led patients to send a message. The goal was to reply quickly, answer the question and guide the conversation to an appointment.", "Consultorio B · Ortodoncia": "Practice B · Orthodontics", "Llegó desde el anuncio": "Came from the ad", "Brackets y alineadores": "Braces and aligners", "Hola, vi el anuncio de los brackets. ¿Cuánto cuesta y cuánto dura el tratamiento?": "Hi, I saw the ad for braces. How much does it cost and how long does the treatment take?", "¡Hola! Gracias por escribir. El costo y el tiempo dependen de cada caso, por eso el primer paso es una cita de valoración con la doctora. Ahí te revisa y te explica las opciones.": "Hi! Thanks for writing in. The cost and timing depend on each case, so the first step is an assessment visit with the doctor. She will check you and explain your options.", "Ok, ¿qué días tienen?": "Ok, which days are available?", "Atiende lunes, miércoles y viernes de 9:00 a 18:00. ¿Te queda bien este miércoles a las 10:00 o a las 16:00?": "She sees patients Monday, Wednesday and Friday from 9:00 to 18:00. Does this Wednesday at 10:00 or 16:00 work for you?", "El miércoles a las 4 me sirve.": "Wednesday at 4 works for me.", "Listo, quedas agendada el miércoles a las 16:00. Te escribo un día antes para confirmar. 😊": "Done, you are booked for Wednesday at 16:00. I will message you the day before to confirm. 😊", "Cómo se respondía": "How replies were written", "Saludar y agradecer el mensaje.": "Greet the patient and thank them for writing.", "Responder la duda con la información de la ficha.": "Answer the question using the profile information.", "Si el precio dependía del caso, explicarlo y ofrecer la valoración.": "If the price depended on the case, explain that and offer the assessment.", "Dar dos horarios concretos para facilitar la decisión.": "Offer two specific time slots to make the choice easier.", "Cerrar con la cita y el aviso de confirmación.": "Close with the appointment and a confirmation notice.", "Clave:": "Key point:", "no dejar al paciente con una pregunta abierta como": "never leave the patient with an open question like", "¿cuándo puedes?": "when are you free?", "Ofrecer opciones concretas hace que la cita se cierre en menos mensajes.": "Offering specific options closes the appointment in fewer messages.", "Recreación de una conversación. No contiene datos reales de pacientes.": "Recreated conversation. It contains no real patient data.", "Paso 4": "Step 4", "Agendar, confirmar y reprogramar": "Book, confirm and reschedule", "Cada doctor tenía su propio calendario en Google Calendar, con un color distinto. Así se veía de un vistazo qué horarios estaban libres en cada consultorio.": "Each doctor had their own calendar in Google Calendar, with a different color. That way the free slots in each practice could be seen at a glance.", "Lun": "Mon", "Mar": "Tue", "Mié": "Wed", "Jue": "Thu", "Vie": "Fri", "Limpieza · A. R.": "Cleaning · A. R.", "Control de brackets · L. M.": "Braces check-up · L. M.", "Resina · J. P.": "Filling · J. P.", "Valoración · C. S.": "Assessment · C. S.", "Blanqueamiento · D. V.": "Whitening · D. V.", "Valoración · M. T.": "Assessment · M. T.", "Urgencia · R. G.": "Emergency · R. G.", "Extracción · P. L.": "Extraction · P. L.", "Carillas · N. F.": "Veneers · N. F.", "Control · S. B.": "Check-up · S. B.", "Limpieza · E. C.": "Cleaning · E. C.", "Valoración · V. R.": "Assessment · V. R.", "Resina · F. A.": "Filling · F. A.", "Control · G. H.": "Check-up · G. H.", "Valoración · nueva paciente": "Assessment · new patient", "Ajuste · K. O.": "Adjustment · K. O.", "Agendar": "Book", "Se registraba la cita con el nombre, el tratamiento y el canal por donde llegó el paciente.": "Each appointment was logged with the name, the treatment and the channel the patient came from.", "Confirmar": "Confirm", "Un día antes se escribía a cada paciente para confirmar su asistencia.": "The day before, each patient got a message to confirm attendance.", "Reprogramar": "Reschedule", "Si alguien no podía asistir, se le ofrecía otro horario y se liberaba el espacio.": "If someone could not come, another slot was offered and the original one was freed up.", "Recreación de una semana de agenda. Los pacientes aparecen solo con iniciales.": "Recreated weekly schedule. Patients appear by initials only.", "Paso 5": "Step 5", "Imágenes sencillas para informar con claridad": "Simple images to share information clearly", "Algunos temas se explican mejor con una imagen que con un mensaje largo. Por eso se creaban piezas simples para compartir en el chat o en las historias del consultorio.": "Some topics are easier to explain with an image than with a long message. That is why simple pieces were created to share in chat or in the practice’s stories.", "Aviso": "Notice", "Horario de fin de año": "Holiday hours", "24 y 31 de diciembre: 8:00 a 12:00": "December 24 and 31: 8:00 to 12:00", "25 de diciembre y 1 de enero: cerrado": "December 25 and January 1: closed", "Agenda tu cita por mensaje": "Book your visit by message", "Cuidados": "Aftercare", "Después de tu limpieza": "After your cleaning", "• Espera 30 minutos para comer": "• Wait 30 minutes before eating", "• Evita café y vino ese día": "• Avoid coffee and wine that day", "• Cepíllate con suavidad": "• Brush gently", "¿Dudas? Escribe por mensaje": "Questions? Send a message", "Paso a paso": "Step by step", "¿Cómo agendar tu cita?": "How to book your visit", "1. Escribe por mensaje": "1. Send a message", "2. Elige día y hora": "2. Pick a day and time", "3. Recibe la confirmación un día antes": "3. Get a confirmation the day before", "Respuesta el mismo día": "Same-day reply", "Cuándo se usaban": "When they were used", "Cambios de horario y días festivos.": "Schedule changes and holidays.", "Cuidados antes o después de un tratamiento.": "Care before or after a treatment.", "Pasos para agendar o llegar al consultorio.": "Steps to book or get to the practice.", "Cómo se hacían": "How they were made", "Con los colores de cada consultorio, poco texto, letra grande y una sola idea por imagen, para que se entendiera incluso en la pantalla del celular.": "In each practice’s colors, with little text, large type and one idea per image, so it was clear even on a phone screen.", "Recreación de piezas de comunicación.": "Recreated communication pieces.", "Paso 6": "Step 6", "Atender al doctor, que también es cliente": "Supporting the doctor, who is also a client", "El doctor necesitaba estar al tanto de su agenda y poder pedir cambios sin perder tiempo. Cada pedido se resolvía y se le confirmaba por escrito.": "The doctor needed to stay on top of their schedule and request changes without losing time. Every request was handled and confirmed in writing.", "Doctora del Consultorio A": "Doctor at Practice A", "Hola, el jueves tengo un compromiso. ¿Puedes mover a los pacientes de la tarde?": "Hi, I have something on Thursday. Can you move the afternoon patients?", "Claro, doctora. Tiene 2 pacientes el jueves en la tarde. Les escribo para ofrecerles el viernes y le confirmo.": "Of course, doctor. You have 2 patients on Thursday afternoon. I will offer them Friday and let you know.", "40 minutos después": "40 minutes later", "Listo: J. P. pasó al viernes 9:00 y F. A. al viernes 14:00. Los dos confirmaron. El jueves en la tarde quedó libre.": "Done: J. P. moved to Friday at 9:00 and F. A. to Friday at 14:00. Both confirmed. Thursday afternoon is now free.", "Perfecto, gracias. ¿Me pasas el teléfono de la paciente de la resina?": "Perfect, thanks. Can you send me the phone number of the filling patient?", "Se lo envío por mensaje privado ahora mismo.": "Sending it to you by private message right now.", "Pedidos más comunes del doctor": "The doctor’s most common requests", "Mover o cancelar citas por un cambio en su agenda.": "Move or cancel appointments because of a schedule change.", "Recibir datos de contacto de un paciente.": "Get a patient’s contact details.", "Saber cuántos pacientes nuevos llegaron por la campaña.": "Know how many new patients came from the campaign.", "Avisar a los pacientes de algún cambio en el consultorio.": "Notify patients about a change at the practice.", "Resumen al cierre del día:": "End-of-day summary:", "citas agendadas, citas confirmadas, cambios hechos y conversaciones pendientes. Así el doctor sabía cómo iba su semana sin entrar a revisar los mensajes.": "appointments booked, appointments confirmed, changes made and pending conversations. That way the doctor knew how the week was going without opening the messages.", "Recreación de una conversación. No contiene datos reales.": "Recreated conversation. It contains no real data.", "Pacientes bien atendidos y doctores con la agenda en orden": "Well cared-for patients and doctors with an organized schedule", "Respuestas correctas": "Accurate replies", "Cada paciente recibe la información de su consultorio, sin confusiones.": "Each patient gets the information for their practice, with no mix-ups.", "Menos citas perdidas": "Fewer missed appointments", "La confirmación del día anterior libera espacios a tiempo.": "The day-before confirmation frees up slots in time.", "Doctor informado": "An informed doctor", "Sus pedidos se resuelven y recibe un resumen al final del día.": "Requests get handled and a summary arrives at the end of the day.", "¿Tu consultorio recibe mensajes que no alcanzas a responder? Este mismo proceso se puede aplicar a tu agenda.": "Is your practice getting more messages than you can answer? This same process can be applied to your schedule.", "Pedir asistencia virtual": "Request virtual assistance"}</script>
+<script>(function(){
+var alt={};document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function(l){try{alt[l.getAttribute('hreflang')]=new URL(l.getAttribute('href')).pathname}catch(x){}});
+var cur=document.documentElement.lang==='en'?'en':'es';window.YB_LANG=cur;
+document.querySelectorAll('[data-setlang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-setlang')===cur?'true':'false')});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-setlang]');if(!b)return;var l=b.getAttribute('data-setlang');try{localStorage.setItem('yb-lang',l)}catch(x){}if(l!==cur&&alt[l])location.href=alt[l]+location.hash;});
+var bot=/bot|crawl|spider|slurp|bing|yandex|baidu|duckduck|lighthouse|facebookexternalhit/i.test(navigator.userAgent||'');
+if(!bot&&cur==='es'&&alt.en){var s=null;try{s=localStorage.getItem('yb-lang')}catch(x){}if(!s){var nl=(navigator.languages&&navigator.languages[0])||navigator.language||'es';if(/^en/i.test(nl))s='en';}if(s==='en')location.replace(alt.en+location.hash);}
+if(cur==='en'){if(window.ybRerender)window.ybRerender();new MutationObserver(function(){var c=document.querySelector('.yb-vclose[aria-label="Cerrar video"]');if(c)c.setAttribute('aria-label','Close video');}).observe(document.body,{childList:true,subtree:true});}
+})();</script>
+</body></html>
