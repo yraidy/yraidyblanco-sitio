@@ -153,7 +153,7 @@ footer{margin-top:28px;font-size:13px;color:var(--ink3);text-align:center}
 
 <script>
 (function(){
-// ---------- fictional data (deterministic) ----------
+// ---------- sample data (deterministic) ----------
 let seed=20261121; const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
 const norm=(m,s)=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const ACTS=[['Recibir y confirmar',3],['Preparar y empacar',10],['Esperar repartidor',5],['Ruta de entrega',18]];
